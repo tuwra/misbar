@@ -357,7 +357,7 @@
 
   /* ---------- energy scenes (lesson 5-1: forms of energy) ---------- */
   // live energy bars standing beside the scene: each bar grows up (or down, for negative values) from a base line
-  function energyBars(g, x, base, defs) {
+  function energyBars(g, x, base, defs, unit = 'J') {
     const grp = new THREE.Group(); grp.position.set(x, base, 0); g.add(grp);
     const line = box(defs.length * 0.55 + 0.3, 0.02, 0.5, mat(0x8b97b0)); line.position.set((defs.length - 1) * 0.275, 0, 0); grp.add(line);
     const bars = defs.map(([name, color, cls], i) => {
@@ -369,7 +369,7 @@
     grp.set = (vals, scale) => vals.forEach((v, i) => {
       const h = Math.max(0.004, Math.abs(v) * scale), { b, lb } = bars[i];
       b.scale.y = h; b.position.y = v >= 0 ? h / 2 : -h / 2;
-      lb.position.set(i * 0.55, v >= 0 ? h + 0.18 : -h - 0.42, 0.3); lb.set(`${fmt(v, 3)} J`);
+      lb.position.set(i * 0.55, v >= 0 ? h + 0.18 : -h - 0.42, 0.3); lb.set(`${fmt(v, 3)} ${unit}`);
     });
     return grp;
   }
@@ -818,7 +818,7 @@
       const c1 = cart(C.red), c2 = cart(C.sig); g.add(c1, c2);
       const a1 = arrow(C.red), a2 = arrow(C.sig); g.add(a1, a2);
       const l1 = label('', 'r sm'), l2 = label('', 'e sm'), lT = label('', 'k'); g.add(l1, l2, lT);
-      const bars = energyBars(g, -0.6, 1.3, [[ar() ? 'p حمراء' : 'p red', C.red, 'r'], [ar() ? 'p زرقاء' : 'p blue', C.sig, 'e'], [ar() ? 'p الكلي' : 'p total', C.green, 'g']]);
+      const bars = energyBars(g, -0.6, 1.3, [[ar() ? 'p حمراء' : 'p red', C.red, 'r'], [ar() ? 'p زرقاء' : 'p blue', C.sig, 'e'], [ar() ? 'p الكلي' : 'p total', C.green, 'g']], 'kg·m/s');
       return {
         update(p, r, k) {
           const t = (k - 0.5) * 3, x1 = t < 0 ? p.v1 * t - 0.36 : r.f1 * t - 0.36, x2 = t < 0 ? r.v2 * t + 0.36 : r.f2 * t + 0.36;
